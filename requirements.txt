@@ -1,0 +1,38 @@
+# =============================================================================
+# requirements.txt — All dependencies for src/ scripts
+# =============================================================================
+
+# --- Core Scientific Stack ---
+numpy
+pandas
+scipy
+
+# --- Machine Learning (Sklearn) ---
+scikit-learn
+
+# --- Deep Learning: TensorFlow/Keras (BiLSTM, CNN-LSTM, FastText Hybrid) ---
+tensorflow
+
+# --- Deep Learning: PyTorch (BERT Hybrid, mRoBERTa) ---
+torch
+torchvision
+torchaudio
+
+# --- Transformers (mRoBERTa, BERT Hybrid) ---
+transformers
+
+# --- NLP ---
+nltk
+underthesea
+vaderSentiment
+
+# --- Visualization ---
+matplotlib
+seaborn
+
+# --- Experiment Tracking (optional) ---
+wandb
+tensorboard
+
+# --- Progress Bars ---
+tqdm
