@@ -1,0 +1,142 @@
+Compiled with sparse_categorical_crossentropy
+TensorBoard log_dir: logs/run_20260312_034303_fasttext_cnn_bilstm_vader_4class
+TRAINING MULTI-INPUT MODEL (TEXT + VADER)
+X_train_seq: (65428, 256) | X_train_vader: (65428, 4)
+X_val_seq:   (11028, 256) | X_val_vader:   (11028, 4)
+class_weight_dict: {0: 0.6028452437990639, 1: 1.1374035185313955, 2: 1.0931631357348126, 3: 1.8273935873086806}
+Epoch 1/20
+I0000 00:00:1773287003.194825    2460 cuda_dnn.cc:529] Loaded cuDNN version 91002
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 29ms/step - accuracy: 0.5098 - loss: 0.9935
+Epoch 1: val_loss improved from inf to 0.85050, saving model to best_fasttext_cnn_bilstm_vader_4class.keras
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m40s[0m 34ms/step - accuracy: 0.5099 - loss: 0.9933 - val_accuracy: 0.6415 - val_loss: 0.8505
+Epoch 2/20
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 29ms/step - accuracy: 0.7373 - loss: 0.5770
+Epoch 2: val_loss improved from 0.85050 to 0.84330, saving model to best_fasttext_cnn_bilstm_vader_4class.keras
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m35s[0m 34ms/step - accuracy: 0.7373 - loss: 0.5770 - val_accuracy: 0.6597 - val_loss: 0.8433
+Epoch 3/20
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 29ms/step - accuracy: 0.7998 - loss: 0.4411
+Epoch 3: val_loss did not improve from 0.84330
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m33s[0m 32ms/step - accuracy: 0.7998 - loss: 0.4411 - val_accuracy: 0.6496 - val_loss: 0.8986
+Epoch 4/20
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 29ms/step - accuracy: 0.8470 - loss: 0.3357
+Epoch 4: val_loss did not improve from 0.84330
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m33s[0m 32ms/step - accuracy: 0.8469 - loss: 0.3357 - val_accuracy: 0.6583 - val_loss: 0.9651
+Epoch 5/20
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m0s[0m 29ms/step - accuracy: 0.8914 - loss: 0.2411
+Epoch 5: val_loss did not improve from 0.84330
+[1m1023/1023[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m33s[0m 32ms/step - accuracy: 0.8914 - loss: 0.2412 - val_accuracy: 0.6459 - val_loss: 1.2145
+Epoch 5: early stopping
+Restoring model weights from the end of the best epoch: 2.
+TRAINING COMPLETE in 175.19s
+Best val_accuracy: 0.6597
+TRAINING CURVES STORED IN TENSORBOARD
+The following are logged automatically during model.fit via TensorBoard callback:
+  train/loss
+  val/loss
+  train/accuracy
+  val/accuracy
+  model graph
+  train/total_seconds
+  tensorboard --logdir logs/run_20260312_034303_fasttext_cnn_bilstm_vader_4class
+EVALUATING MULTI-INPUT MODEL ON TEST SET (4 CLASS)
+Overall Test Accuracy: 0.6787 (67.87%)
+
+CLASSIFICATION REPORT (TEST SET)
+              precision    recall  f1-score   support
+
+     neutral     0.7945    0.6675    0.7255      6987
+    positive     0.6726    0.6364    0.6540      3289
+    negative     0.5318    0.7408    0.6191      3464
+       toxic     0.7684    0.6823    0.7228       598
+
+    accuracy                         0.6787     14338
+   macro avg     0.6918    0.6817    0.6803     14338
+weighted avg     0.7020    0.6787    0.6833     14338
+
+CONFUSION MATRIX
+[[4664  773 1491   59]
+ [ 544 2093  638   14]
+ [ 617  231 2566   50]
+ [  45   15  130  408]]
+Threshold tuning is not used for 4-class softmax classification.
+For multiclass, predictions are selected by argmax(probabilities).
+You can tune class-specific decision rules later if needed.
+FINAL EVALUATION - 4 CLASS MODEL
+Accuracy:        0.6787
+Precision macro: 0.6918
+Recall macro:    0.6817
+F1 macro:        0.6803
+
+Sample Predictions (4-class, max_len=256):
+
+[1] OK True: neutral | Pred: neutral | Conf: 48.32%
+    Probs: [0.4832 0.2352 0.2333 0.0482]
+    VADER: {'neg': 0.0, 'neu': 1.0, 'pos': 0.0, 'compound': 0.0}
+    Text: Let's say, hypothetically, that another one didn't bite the dust....
+[2] OK True: neutral | Pred: neutral | Conf: 49.46%
+    Probs: [0.4946 0.2254 0.25   0.0299]
+    VADER: {'neg': 0.0, 'neu': 1.0, 'pos': 0.0, 'compound': 0.0}
+    Text: chứ dăm ba chuyện yêu đương ....
+[3] MISS True: negative | Pred: neutral | Conf: 40.37%
+    Probs: [0.4037 0.2267 0.2924 0.0773]
+    VADER: {'neg': 0.40400001406669617, 'neu': 0.4180000126361847, 'pos': 0.17800000309944153, 'compound': -0.5019999742507935}
+    Text: This is paid not free 😢😢...
+[4] MISS True: positive | Pred: neutral | Conf: 41.19%
+    Probs: [0.4119 0.2149 0.3401 0.0331]
+    VADER: {'neg': 0.0, 'neu': 0.6460000276565552, 'pos': 0.3540000021457672, 'compound': 0.9546999931335449}
+    Text: Just wanted to learn something new after I worked years with a scripting language (AutoIt), and somehow I found this video. Now I'm in love with VB :D Absolutely undersandable! Great job, THANK YOU!...
+[5] MISS True: positive | Pred: neutral | Conf: 43.19%
+    Probs: [0.4319 0.228  0.2831 0.0571]
+    VADER: {'neg': 0.0, 'neu': 1.0, 'pos': 0.0, 'compound': 0.0}
+    Text: không sao . ham . chill nhé ....
+Saving deployment configuration...
+Deployment configuration saved to: deployment_config.json
+
+Configuration:
+  model_path: best_fasttext_cnn_bilstm_vader_4class.keras
+  max_sequence_length: 256
+  vocabulary_size: 51312
+  embedding_dim: 300
+  sentiment_feature_dim: 4
+  labels: {0: 'neutral', 1: 'positive', 2: 'negative', 3: 'toxic'}
+  test_accuracy: 0.678686009206305
+  precision_macro: 0.6918203614998939
+  recall_macro: 0.6817313532222261
+  f1_macro: 0.6803441976091168
+MULTI-INPUT 4-CLASS PIPELINE COMPLETE
+LOGGING EVALUATION ARTIFACTS TO TENSORBOARD
+Confusion matrix and prediction distribution logged to TensorBoard
+Evaluation logs: logs/run_20260312_034303_fasttext_cnn_bilstm_vader_4class/evaluation
+FINAL MODEL PERFORMANCE SUMMARY
+Accuracy:           0.6787
+Precision (macro):  0.6918
+Recall (macro):     0.6817
+F1 (macro):         0.6803
+Precision (weighted): 0.7020
+Recall (weighted):    0.6787
+F1 (weighted):        0.6833
+MODEL TRAINING & EVALUATION COMPLETE!
+ROBUSTNESS VALIDATION (Data Leakage Testing)
+
+Testing robustness against leakage keywords...
+SAMPLE PREDICTIONS ON TEST ARTICLES (4 CLASS)
+
+Displaying 5 random predictions from test set:
+
+[1] True: neutral | Pred: neutral
+    Probabilities: [8.459e-01 8.820e-02 6.520e-02 6.000e-04]
+    Text: sáng đi học mà không có gặp ta ....
+[2] True: negative | Pred: negative
+    Probabilities: [1.483e-01 5.800e-02 7.936e-01 2.000e-04]
+    Text: It’s so strange cnn doesn’t do this with liberal senators...
+[3] True: neutral | Pred: neutral
+    Probabilities: [7.449e-01 2.012e-01 5.380e-02 1.000e-04]
+    Text: chào bạn khi làm hồ sơ tại onegate thì mình sẽ thanh toán trực tiếp ở onegate luôn nhé . bạn vui lòng click vào ô mình khoanh tròn để thanh toán phí ạ . vì nếu không thanh toán phí...
+[4] True: neutral | Pred: negative
+    Probabilities: [2.304e-01 2.818e-01 4.876e-01 2.000e-04]
+    Text: My first ever MLB game Nationals outfielder Juan Soto tossed a ball to me. Everyone was jumping around, ball hit my head, bounced off, I got a big knot, someone kept the ball😢 Juan...
+[5] True: negative | Pred: negative
+    Probabilities: [0.272  0.1761 0.5506 0.0013]
+    Text: Rest in peace, little squirrel 🫡...
+	zip warning: name not matched: /kaggle/working/logs/run_20260308_103932_fasttext_cnn_bilstm_vader_4class
+updating: kaggle/working/best_fasttext_cnn_bilstm_vader_4class.keras (deflated 47%)
